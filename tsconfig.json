@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2021"],
+    "rootDir": "src",
+    "outDir": "dist",
+    "typeRoots": ["./node_modules/@types", "./src/types"],
+    "types": ["node", "express"],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src/index.ts",
+    "src/config/db.ts",
+    "src/models/session_model.ts",
+    "src/models/event_model.ts",
+    "src/controllers/session_controller.ts",
+    "src/routes/session_routes.ts",
+    "src/middleware/error.ts",
+    "src/types/interfaces.ts",
+    "src/utils/responseHandler.ts",
+    "src/validators/session_validator.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

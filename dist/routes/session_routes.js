@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const session_controller_1 = require("../controllers/session_controller");
+const session_validator_1 = require("../validators/session_validator");
+const router = (0, express_1.Router)();
+router.post("/sessions", session_validator_1.validateCreateSession, session_validator_1.handleValidationErrors, session_controller_1.createSession);
+router.post("/sessions/:sessionId/events", session_validator_1.validateAddEvent, session_validator_1.handleValidationErrors, session_controller_1.addSessionEvent);
+router.get("/sessions/:sessionId", session_validator_1.validateSessionIdParam, session_validator_1.validateSessionQuery, session_validator_1.handleValidationErrors, session_controller_1.getSessionById);
+router.post("/sessions/:sessionId/complete", session_validator_1.validateSessionIdParam, session_validator_1.handleValidationErrors, session_controller_1.completeSession);
+exports.default = router;
